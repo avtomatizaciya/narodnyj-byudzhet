@@ -868,6 +868,52 @@ a.tw:hover{background:var(--ink);color:#fff}
   .st-values th:first-child{width:36%}
   .st-values td{font-size:11.5px}
 }
+
+.wg-area{background:#fff;border:1px solid #c1d9e8;border-radius:10px;overflow:hidden}
+.wg-open,.wg-title{display:flex;align-items:center;justify-content:space-between;gap:8px 18px;flex-wrap:wrap}
+.wg-open{border:0;width:100%;padding:11px 16px;text-align:left;background:#e4f2f7;color:#154461;scroll-margin:10px}
+.wg-open:hover{background:#daf0f6}
+.wg-open b{font-size:21px}
+.wg-open small{display:block;color:#2e5368}
+.wg-open strong{font-size:14px;color:#0a548a;text-decoration:underline;text-underline-offset:3px}
+.wg-city,.wg-plants{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.wg-city{padding:16px 18px;border-bottom:1px solid var(--line)}
+.wg-area h3,.wg-area h4{font-size:16px;color:var(--navy);margin:0}
+.wg-area p{font-size:14px;line-height:1.48;margin:6px 0}
+.wg-area a{font-size:13px;font-weight:600;color:#145c9d}
+.wg-area .st-links{margin-bottom:0}
+.wg-people{display:flex;gap:4px;margin:12px 0;max-width:380px}
+.wg-people i{height:12px;flex:1;background:var(--teal);border-radius:3px}
+.wg-people i:last-child{background:#d77d21}
+.wg-sample{padding:16px 18px}
+.wg-sample .wg-hint{font-size:13px;color:#495f72}
+.wg-months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;margin:10px 0 15px}
+.wg-months button{min-width:0;background:#f6f8fa;color:var(--navy);border:1px solid #dee5ec;border-radius:6px;display:grid;gap:3px;grid-template-rows:auto 38px auto;text-align:center;padding:5px 1px;font-size:13px}
+.wg-months button i{align-self:end;height:var(--amt);width:46%;background:#79accd;border-radius:3px 3px 0 0;margin:0 auto}
+.wg-months button:disabled{color:#697481;background:white;cursor:default}
+.wg-months button:disabled b{font-weight:400}
+.wg-months button[aria-pressed=true],.wg-months button:enabled:hover{border-color:var(--blue);background:#e8f3ff}
+.wg-months button[aria-pressed=true] i{background:var(--blue)}
+.wg-plants{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:9px 0}
+.wg-plants section{padding:11px 14px;border:1px solid var(--line);border-radius:7px}
+.wg-plants strong{font-size:23px;color:var(--navy)}
+.wg-plants span,.wg-plants p{font-size:13px;color:#425870;margin:2px 0}
+.wg-plants h4{font-size:14px;margin-bottom:4px}
+.wg-combined{background:#e8f6f2}
+.wg-impact{padding:10px 14px;border-left:3px solid #007b73;background:#f1f8f6;margin:11px 0}
+.wg-cell{font:inherit;font-weight:600;color:#165e97;text-decoration:underline;border:0;padding:0;background:none;text-underline-offset:3px}
+@media(max-width:980px){
+  .wg-months{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .wg-open,.wg-sample,.wg-city{padding:12px}
+}
+@media(max-width:720px){
+  .wg-city,.wg-plants{grid-template-columns:minmax(0,1fr);gap:10px}
+  .wg-months{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .wg-months button{font-size:12px;grid-template-rows:auto 22px auto}
+  .wg-open strong{font-size:13px}
+  .wg-area button{scroll-margin-block:12px 62px}
+}
+@media(max-width:365px){.wg-months{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style></head>
 <body><style>nav.hub{display:flex;flex-wrap:wrap;align-items:center;gap:0 4px;font-size:13px}nav.hub b{font-size:13px;margin:0 4px 0 0}nav.hub a{display:inline-block;padding:3px 8px;line-height:18px;border-radius:6px;color:inherit;text-decoration:underline}nav.hub a[aria-current]{font-weight:700;text-decoration:none;background:rgba(127,127,127,.2)}nav.hub{box-sizing:border-box;padding:2px 12px;background:#fff;border-bottom:1px solid var(--line)}@media(min-width:901px){nav.hub{height:30px;flex-wrap:nowrap;white-space:nowrap;overflow:hidden}}</style><nav class="hub" aria-label="Ответственный Ярославль"><b>Ответственный Ярославль:</b><a href="https://avtomatizaciya.github.io/slushaniya-karta/">Слушания</a><a href="https://t.me/deputy76_bot">Депутаты и приёмная</a><a href="https://avtomatizaciya.github.io/zakony-yaroslavlya/">Законы</a><a href="https://avtomatizaciya.github.io/narodnyj-byudzhet/" aria-current="page">Бюджет</a></nav><div id="note">Не официальный сайт: собрано из открытых данных, возможны ошибки.
 <a href="https://vk.ru/wall8499740_5894" target="_blank" rel="noopener">Сообщить об ошибке</a> <a href="#" id="cnt-open">Счётчик посещений</a></div>
@@ -2884,6 +2930,7 @@ function statsPage(){
       <button type="button" class="ex-btn" data-a="stCsv">Скачать все сверки · CSV</button></div>
     <div class="st-choices" role="group" aria-label="Выберите сверку">${choices}</div>
     <div class="st-info">Разрыв = рост статьи бюджета минус рост показателя статистики. Метка «Проверить» появляется при разнице больше ${stLimit} п.п. в любую сторону. Это условный порог для разбора причин.</div>
+    ${key==='pay'?wageDoor(r.now):''}
     <div class="st-grid">
       <div class="card st-graph"><h3>${r.title} <small>К предыдущему году</small></h3>
         <div class="st-key"><span><i class="st-a"></i>${r.a}</span><span><i class="st-b"></i>${r.b}</span></div>
@@ -2894,7 +2941,7 @@ function statsPage(){
         <div class="st-review"><b>Что проверить</b><p>${d.check}</p></div>
       </div>
       <div class="card st-values"><h3>Из чего сложился результат</h3>
-        <table><thead><tr><th>Показатель</th><th>${year-1}</th><th>${year}</th></tr></thead><tbody>${d.values.map(v=>`<tr><th scope="row">${v[0]}</th><td>${v[1]}</td><td>${v[2]}</td></tr>`).join('')}</tbody></table>
+        <table><thead><tr><th>Показатель</th><th>${year-1}</th><th>${year}</th></tr></thead><tbody>${d.values.map(v=>`<tr><th scope="row">${v[0]}</th><td>${v[1]}</td><td>${key==='pay'&&v[0]==='Зарплата в месяц'&&wageData[year]?`<button type="button" class="wg-cell" data-a="wageToggle" aria-expanded="${S.x.wage==='1'}" aria-controls="wg-body">${v[2]}</button>`:v[2]}</td></tr>`).join('')}</tbody></table>
       </div>
       <div class="card st-method"><h3>Как считали и где сверить</h3><p>${d.method}</p><div class="st-links">${stSources(r)}</div>
         <small>Бюджет по форме 0503317, с округлением до тысячи рублей. 2026 год ещё не завершён. Срезы других вкладок здесь не применяются.</small></div>
@@ -2920,14 +2967,148 @@ function stCsv(){
       k==='pay'?n.wage:null,k==='pay'?n.staff:null,k==='pay'&&ok?stCalc(r):null,k==='firms'?n.patent:null,
       k==='edu'&&ok?stCalc(r):null,k==='prices'&&ok?stCalc(r):null,p.report?.u,n.report?.u,source(p),source(n)]);
   }
+  return stExportText(rows);
+}
+function stExportText(rows){
   const cell=x=>typeof x==='number'?String(+x.toFixed(5)).replace('.',','):'"'+String(x??'').replaceAll('"','""')+'"';
   return '\uFEFF'+rows.map(row=>row.map(cell).join(';')).join('\r\n');
 }
-ACT.stCsv=()=>{
-  const a=document.createElement('a'),url=URL.createObjectURL(new Blob([stCsv()],{type:'text/csv;charset=utf-8'}));
-  a.href=url;a.download='Ярославль - бюджет против статистики 2023-2025.csv';
+ACT.stCsv=()=>stDownload(stCsv(),'Ярославль - бюджет против статистики 2023-2025.csv');
+function stDownload(text,name){
+  const a=document.createElement('a'),url=URL.createObjectURL(new Blob([text],{type:'text/csv;charset=utf-8'}));
+  a.href=url;a.download=name;
   document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
 };
+
+/* За месяц: номер, год PDF, страница, численность и средняя зарплата по каждому заводу.
+   Год в заголовке PDF может быть следующим. Тогда берём обе колонки прошлого года. */
+const wageData = {
+  2023:[
+    [1,2024,1,4108.2,70047,1923,59031],
+    [2,2024,1,4189.7,108681,1953,91446],
+    [3,2024,1,4239.1,70120,1984,57729],
+    [4,2024,1,4284.2,66828,2007,57730],
+    [5,2024,1,4292.4,69529,2020,58972],
+    [6,2024,1,4335.8,68404,2034,57034],
+    [7,2024,1,4427.1,75946,2070,69552],
+    [8,2024,1,4483.9,73854,2087,58218],
+    [9,2024,1,4524,70995,2094,64942],
+    [10,2024,1,4560.3,76974,2105,66397],
+    [11,2024,1,4613.5,76207,2126,67302],
+    [12,2024,1,4682.2,66223,2139,61540]
+  ],
+  2024:[
+    [1,2024,1,4726.9,81984,2143,69420],
+    [2,2024,1,4801.4,82499,2171,71003],
+    [3,2024,1,4844.8,136935,2201,120806],
+    [4,2024,1,4901.2,90432,2187,80372],
+    [5,2024,1,4918.9,81102,2167,64990],
+    [6,2024,1,4891,82326,2176,72501],
+    [7,2024,1,4923,85309,2182,75113],
+    [8,2024,1,4877,71056,2162,60646],
+    [9,2024,1,4781,73193,2120,63063],
+    [10,2024,1,4748.7,75572,2087,66656],
+    [11,2024,1,4707.8,73616,2053,58697],
+    [12,2024,1,4652,77430,2024,62850]
+  ],
+  2025:[
+    [1,2025,1,4619.9,83832,2008,71718],
+    [2,2025,1,4612.5,82034,1998.9,72067],
+    [3,2025,1,4608,146377,1996,130732],
+    [6,2026,2,4478.3,75681,1923,68767],
+    [11,2025,2,4264.8,75409,1790,69732]
+  ]
+};
+const wageNames=['ПАО «Автодизель»','АО «Ярославский завод дизельной аппаратуры»'];
+const wageMonths=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+const wageSource=([m,y,p])=>'https://profasm.ru/images/stories/socotnosheniya/'+y+'/otrsal_zp/otr_zp_'+String(m).padStart(2,'0')+'_'+y+'.pdf#page='+p;
+const wageN=v=>stNum(v,Number.isInteger(v)?0:1);
+const wageMoney=v=>stNum(v,1,' ₽');
+function wagePool(rows){
+  const plants=wageNames.map((name,i)=>{
+    const at=3+i*2;
+    const weight=rows.reduce((s,r)=>s+r[at],0);
+    const fund=rows.reduce((s,r)=>s+r[at]*r[at+1],0);
+    return {name,weight,fund,mean:fund/weight};
+  });
+  const weight=plants[0].weight+plants[1].weight, fund=plants[0].fund+plants[1].fund;
+  return {weight,fund,mean:fund/weight,plants};
+}
+function wageDoor(n){
+  if(!n.wage||!n.staff||!wageData[n.y])return '';
+  const open=S.x.wage==='1';
+  return `<div class="wg-area"><button class="wg-open" type="button" data-a="wageToggle" aria-expanded="${open}" aria-controls="wg-body">
+    <span><b>${wageMoney(n.wage)}</b> в месяц <small>Средняя начисленная по Ярославлю за ${n.y} год · без малого бизнеса</small></span>
+    <strong>${open?'Свернуть разбор ↑':'Как получилась эта сумма? Показать предприятия ↓'}</strong></button>
+    <div id="wg-body" ${open?'':'hidden'}>${open?wageBody(n):''}</div></div>`;
+}
+function wageBody(n){
+  const rows=wageData[n.y], complete=rows.length===12;
+  const peak=rows.reduce((p,r)=>wagePool([r]).mean>wagePool([p]).mean?r:p);
+  const selected=rows.find(r=>String(r[0])===S.x.wm)??peak;
+  const month=wageMonths[selected[0]-1], one=wagePool([selected]), total=wagePool(rows);
+  const rest=wagePool(rows.filter(z=>z!==peak));
+  const example=5000*Math.floor(n.wage*.7/5000), tail=Math.round(n.wage*10)-example*9;
+  const scope=complete?'Все 12 месяцев':'Только '+rows.length+' из 12 месяцев';
+  const funds=n.stats.pay;
+  const max=Math.max(...rows.map(z=>wagePool([z]).mean));
+  const chart=wageMonths.map((name,i)=>{
+    const line=rows.find(m=>m[0]===i+1), avg=line?wagePool([line]).mean:null;
+    return `<button type="button" data-a="wageMonth" data-v="${i+1}" aria-pressed="${line===selected}" aria-label="${name} · ${stRub(avg)}" ${line?'':'disabled'}>
+       <span>${name.slice(0,3)}</span><i style="--amt:${avg?100*avg/max:0}%"></i><b>${avg?stNum(avg):'нет'}</b></button>`;
+  }).join('');
+  return `<div class="wg-city">
+     <section><h3>Что вошло в среднюю</h3>
+      <p>Мэрия указывает ${stNum(n.staff)} работников организаций города без малого бизнеса. Считают начисления до вычета налога, включая премии, доплаты и отпускные. Внешних совместителей в этой численности нет.</p>
+      <p><b>Годовой фонд ÷ среднесписочная численность ÷ 12.</b> По опубликованным средней и численности получается примерно ${stBln(funds)} за год. Это обратный расчёт. Полной ведомости по работодателям в отчёте нет.</p>
+      <div class="st-links">${linkDoc(n.e.источник,'Мэрия · '+n.y+' · DOCX')}${linkDoc('https://www.rosstat.gov.ru/storage/mediabank/SSRD_met_ZP.pdf#page=8','Методика Росстата · PDF')}</div>
+     </section>
+     <section><h3>Почему большинство может получать меньше?</h3>
+      <p>Условный пример. У девяти человек начислено по ${stRub(example)}, у одного ${stRub(tail)}. Сумму всех десяти делим на десять.</p>
+      <div class="wg-people" aria-hidden="true">${'<i></i>'.repeat(10)}</div>
+      <p>Средняя составит <b>${wageMoney(n.wage)}</b>, а медиана <b>${stRub(example)}</b>. Медиана показывает середину ряда зарплат, упорядоченного по размеру. Реального распределения зарплат по городу эта таблица не даёт.</p>
+     </section>
+   </div>
+   <div class="wg-sample">
+    <div class="wg-title"><h3>Два завода Ярославля · ${n.y}</h3><button type="button" class="ex-btn" data-a="wageCsv">Данные заводов · CSV</button></div>
+    <p>Пример расчёта по сводкам профсоюза АСМ. <b>${scope}.</b> По этим двум предприятиям нельзя подтвердить среднюю по всему городу.</p>
+    <p class="wg-hint">Выберите месяц. Столбцы показывают среднюю по двум заводам в рублях. Пропуски в расчёт не входят.</p>
+    <div class="wg-months" role="group" aria-label="Месяц отчёта">${chart}</div>
+    <div class="wg-title"><h3>${month} ${n.y}</h3>${linkDoc(wageSource(selected),'Сводка АСМ · '+selected[1]+' · стр. '+selected[2])}</div>
+    ${selected[1]!==n.y?`<p class="wg-hint">В выпуске за ${selected[1]} год берём сравнительные столбцы за ${n.y} год.</p>`:''}
+    <div class="wg-plants">${one.plants.map(z=>`<section><h4>${z.name}</h4>
+       <strong>${stRub(z.mean)}</strong> <span>в среднем</span>
+       <p>Численность ${wageN(z.weight)} · вес в расчёте ${stNum(100*z.weight/one.weight,1,'%')}</p>
+       <p>Оценка фонда за месяц ${stMln(z.fund)}</p></section>`).join('')}
+       <section class="wg-combined"><h4>По двум заводам вместе</h4>
+        <strong>${stRub(one.mean)}</strong> <span>в среднем</span>
+        <p>Сумма фондов ${stMln(one.fund)} ÷ численность ${wageN(+one.weight.toFixed(1))}.</p>
+        <p>Если дать заводам равный вес, получилось бы ${stRub((one.plants[0].mean+one.plants[1].mean)/2)}.</p>
+       </section></div>
+    <p>Умножаем зарплату каждого завода на его численность, складываем результаты и делим на общую численность. Поэтому на результат сильнее влияет завод с большим штатом. В сводке численность может быть дробной, сохраняем её как в источнике.</p>
+    <div class="wg-impact"><b>Как влияет один месяц</b>
+      <p>Средняя по двум заводам ${complete?'за '+n.y+' год':'за '+rows.length+' доступных месяцев '+n.y+' года'} составила <b>${stRub(total.mean)}</b>. Если исключить месяц с самой высокой средней (${wageMonths[peak[0]-1].toLowerCase()}), останется <b>${stRub(rest.mean)}</b>. Причина скачка в сводке не указана.</p>
+      <small>Суммы за месяцы взвешены по численности. ${complete?'Это оценка по ежемесячным данным.':'Годовую среднюю по заводам за этот год не рассчитываем.'}</small></div>
+    <button type="button" data-a="wageToggle" class="ex-btn">Свернуть и вернуться к сверке НДФЛ ↑</button>
+   </div>`;
+}
+ACT.wageToggle=()=>{
+  S.x.wage=S.x.wage==='1'?'':'1';
+  redraw();
+  const b=document.querySelector('.wg-open');b.focus({preventScroll:true});b.scrollIntoView({block:'start'});
+};
+ACT.wageMonth=v=>{
+  S.x.wm=v;redraw();document.querySelector('.wg-months [aria-pressed=true]')?.focus({preventScroll:true});
+};
+function wageCsv(y){
+  const out=[['Год','Месяц','Предприятие','Численность','Средняя зарплата, руб.','Оценка фонда за месяц, руб.','Вес, %','Средняя двух заводов за месяц, руб.','Год выпуска PDF','Страница','Источник']];
+  for(const row of wageData[y]){
+    const combined=wagePool([row]);
+    for(const z of combined.plants)out.push([y,row[0],z.name,z.weight,z.mean,z.fund,z.weight/combined.weight*100,combined.mean,row[1],row[2],wageSource(row)]);
+  }
+  return stExportText(out);
+}
+ACT.wageCsv=()=>{const {year}=stSelected(); stDownload(wageCsv(year),'Ярославль - два завода за '+year+' - '+wageData[year].length+' мес.csv');};
 </script>
 <script>/* Страницы панели. Каркас - сводный вариант сессии по дашбордам (обзор из связанных блоков, каждый проваливается
    в свой вид; отборы общие и сохраняются при провале). Наполнение - бюджет как живой организм: доходы и расходы
